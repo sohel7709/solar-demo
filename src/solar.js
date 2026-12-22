@@ -1,7 +1,7 @@
 import {stage,V,clamp,smoothstep,lerp} from "./core.js";
 import {ShaderMaterial,Mesh,PlaneGeometry,TorusGeometry,Group,Color,Shape,ExtrudeGeometry,CanvasTexture,SRGBColorSpace,MeshBasicMaterial,MeshStandardMaterial,PointLight} from "three";
 window.solarScene=(canvas,{calm,onReady,onTime})=>{
-  const S=stage(canvas,{calm,shadow:9,shift:.19,up:.17,KEY:[[0,V(6.6,6,19.5),V(.35,2.75,0)],[.18,V(5,7,18),V(.3,2.7,0)],[.3,V(-5,9,12.6),V(.5,3,0)],[.44,V(1.8,10,12.2),V(.6,2.9,.1)],[.57,V(4.8,2.6,9.6),V(1.5,1.55,1.6)],[.7,V(3.4,2.7,14),V(.6,1.7,1)],[.84,V(-3.2,9.4,12),V(.6,3,0)],[1,V(-7,6,20.5),V(.2,2.7,0)]]});
+  const S=stage(canvas,{calm,pf:55,shadow:9,shift:.19,up:.17,KEY:[[0,V(6.6,6,19.5),V(.35,2.75,0)],[.18,V(5,7,18),V(.3,2.7,0)],[.3,V(-5,9,12.6),V(.5,3,0)],[.44,V(1.8,10,12.2),V(.6,2.9,.1)],[.57,V(4.8,2.6,9.6),V(1.5,1.55,1.6)],[.7,V(3.4,2.7,14),V(.6,1.7,1)],[.84,V(-3.2,9.4,12),V(.6,3,0)],[1,V(-7,6,20.5),V(.2,2.7,0)]]});
   const {M,box,soft,cyl,ball,pipe,flow,add,sc}=S,h=new Group();sc.add(h);
   const wall=M(0xefece4,{roughness:.92,bumpMap:S.grain,bumpScale:.2}),dark=M(0x2b2f33,{roughness:.6}),wood=M(0xb58a5c,{roughness:.75}),wood2=M(0xa67c50,{roughness:.8}),st=M(0xb9bfbd,{roughness:.3,metalness:.85}),lawn=M(0x8fa277,{roughness:1}),leaf=M(0x6d8a5c,{roughness:1}),stone=M(0xd9d4c8),white=M(0xf8f8f5,{roughness:.35});
   // Plot
