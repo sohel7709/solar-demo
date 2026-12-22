@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-wx="clear"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Heliora Solar (sample website)</title>
+<meta name="description" content="A sample solar website by Buildsoft IT Solutions.">
+<meta property="og:title" content="Sample website for solar companies"><meta property="og:description" content="A design sample by Buildsoft IT Solutions."><meta property="og:image" content="https://sohel7709.github.io/solar-demo/preview.jpg"><meta property="og:url" content="https://sohel7709.github.io/solar-demo/">
+<link rel="preload" href="fonts/main.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Schibsted;src:url(fonts/main.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ink:#171c2b;--soft:#535968;--stone:#dcdcd2;--pale:#f7f7f2;--copper:#8a5a00;--slate:#171c2b;--line:#171c2b26;--panel:#fdfdfa;--rad:999px;
+--snap:cubic-bezier(.2,.9,.3,1);--smooth:cubic-bezier(.22,.8,.24,1);--fast:.16s;--base:.28s;--slow:.7s}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 Schibsted,Arial,sans-serif;color:var(--ink);background:var(--pale)}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffc53d;outline-offset:3px}
+h1,h2,h3{font-family:Schibsted,Arial,sans-serif;font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.03em}
+h1{font-size:clamp(2.5rem,4.5vw,4.7rem);line-height:1.03}h2{font-size:clamp(2.3rem,4.4vw,4rem);line-height:1.08}h3{font-size:clamp(1.75rem,2.6vw,2.35rem);line-height:1.12}p{margin:0}
+.w{max-width:1320px;margin:0 auto;padding-inline:clamp(20px,4vw,56px)}
+.note{background:var(--slate);color:#dfe5e4;font-size:15px;line-height:1.4;text-align:center;padding:8px 20px}
+.btn{border-radius:var(--rad)!important;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:4px;background:var(--copper);color:#fff;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform var(--fast) var(--snap),background var(--base)}
+.btn,.row>button{position:relative;overflow:hidden}.btn:hover{background:#6f4800}.btn:active,.sw:active,.seg label:active,.ch label:active,.nav a.l:active,.x:active{transform:scale(.94)}.btn.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.035)}100%{transform:none}}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.32;transform:translate(-50%,-50%) scale(0);animation:rip .65s cubic-bezier(.2,.7,.3,1) forwards}@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.sw span,.ch span{transition:transform .3s cubic-bezier(.3,1.7,.5,1),background .2s,color .2s}.sw:has(:checked) span{transform:scale(1.12)}
+.btn.o{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.btn.o:hover{background:#ffffff26}
+/* The stage: one 3D roof from the first screen through every layer */
+.stage{position:relative;height:640vh;--sky1:#eef0ee;--sky2:#c3cac9;transition:color .9s}
+
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--pale)}
+.sky{position:absolute;inset:0;transition:opacity .25s linear}.sky.a{background:linear-gradient(#c9dce1,#f3f3e8 78%)}.sky.b{opacity:0;background:linear-gradient(#a9b6c6,#f3c98f 62%,#f8e3b4)}.sky.c{opacity:0;background:linear-gradient(#0e1322,#232c48)}
+#roof{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}.live #roof{opacity:1}
+.fall{position:absolute;inset:0 0 0 42%}.live .fall{display:none}
+.nav{position:absolute;inset:0 0 auto;z-index:5}.nav .w{display:flex;align-items:center;gap:32px;height:88px}
+.logo{display:flex;align-items:center;gap:12px;font:400 25px/1 Schibsted,Arial,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px;overflow-wrap:anywhere}.logo svg{width:34px;height:34px;flex:none}
+#vane{transform-origin:20px 14px;animation:vane 7s ease-in-out infinite}@keyframes vane{0%,100%{transform:rotate(-7deg)}40%{transform:rotate(9deg)}65%{transform:rotate(2deg)}}
+.nav a.l{text-decoration:none;font-weight:500;font-size:17px;min-height:44px;display:flex;align-items:center}.nav a.l:hover{text-decoration:underline;text-underline-offset:6px}
+.copy{position:absolute;inset:0;pointer-events:none}.copy>.w{height:100%;position:relative}.copy a,.copy button,.copy label{pointer-events:auto}
+.hero{position:absolute;top:50%;transform:translateY(-46%);width:min(43%,580px);transition:opacity .35s,visibility .35s}
+.hero p{font-size:20px;margin:22px 0 30px;max-width:23em}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.wx{position:absolute;right:clamp(20px,4vw,56px);bottom:34px;display:flex;align-items:center;gap:14px;font-weight:500;font-size:16px;transition:opacity .35s,visibility .35s}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,92px);background:#ffffffd9;color:var(--ink);border-radius:4px;padding:4px;box-shadow:0 0 0 1px #171c2b33}
+.seg i{position:absolute;left:4px;top:4px;bottom:4px;width:92px;background:var(--slate);border-radius:3px;transition:transform var(--base) var(--smooth)}
+.seg label{position:relative;display:grid;place-items:center;height:44px;cursor:pointer;transition:color var(--fast),transform var(--fast) var(--snap)}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.seg label:has(:checked){color:#fff}.seg label:has(:focus-visible){outline:3px solid #ffc53d;outline-offset:2px}
+.layers{position:absolute;top:50%;translate:0 -44%;background:var(--panel);color:var(--ink);border-radius:var(--rad);padding:30px 30px 18px!important;width:min(36%,450px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column;justify-content:center;gap:26px;padding-top:70px}
+.stage.in .hero,.stage.in .wx{opacity:0;visibility:hidden}.stage.on .layers{opacity:1;visibility:visible}
+.layers h2{font-size:clamp(1.8rem,2.6vw,2.5rem)}
+.layers ol{list-style:none;margin:0;padding:0;position:relative}.layers li{padding:0 0 0 24px;border-left:2px solid color-mix(in srgb,currentColor 24%,transparent);transition:border-color var(--base)}
+.layers li.on{border-color:#ffc53d}.layers li h3{font:600 20px/1.3 Schibsted,sans-serif;letter-spacing:0;padding:9px 0;opacity:.62;transition:opacity var(--base)}.layers li.on h3{opacity:1}
+.layers li>div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--smooth)}.layers li.on>div{grid-template-rows:1fr}.layers li>div>div{overflow:hidden;min-height:0}.layers li p{padding-bottom:14px;max-width:25em}
+.sws{border:0;margin:0;padding:0 0 12px 6px;display:flex;flex-wrap:wrap;gap:8px 14px}.sws legend{margin-left:-6px;padding:0 0 8px;font-weight:600}
+.sw{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;position:relative;transition:transform var(--fast) var(--snap)}.sw input{position:absolute;opacity:0}.sw span{width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--pale),0 0 0 3px #171c2b55}.sw:has(:checked) span{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffc53d}.sw:has(:focus-visible) span{outline:3px solid #ffc53d;outline-offset:5px}
+/* Services */
+.srv{padding-block:clamp(84px,11vw,160px) clamp(80px,10vw,140px)}.srv .top{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:56px}.srv .top p{max-width:28em;color:var(--soft)}
+.sv{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,5vw,84px);align-items:start}
+.pics{position:sticky;top:40px;height:min(660px,82vh);border-radius:4px;overflow:hidden;background:var(--slate)}.pics img{position:absolute;inset:0;filter:saturate(.72) contrast(1.04);clip-path:inset(100% 0 0 0);transform:scale(1.07);transition:clip-path var(--slow) var(--smooth),transform 1.2s var(--smooth)}.pics img.was{clip-path:inset(0);transform:none}.pics img.on{clip-path:inset(0);transform:none;z-index:2}
+.rows{border-bottom:1px solid var(--line)}.row{border-top:1px solid var(--line)}
+.row>button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;text-align:left;background:none;border:0;padding:22px 0;min-height:44px}.row h3{transition:transform var(--base) var(--smooth),color var(--base)}.row>button:hover h3{transform:translateX(10px)}.row.on h3{color:var(--copper)}
+.pl{flex:none;width:22px;height:22px;position:relative}.pl:before,.pl:after{content:"";position:absolute;background:currentColor;inset:10px 0;transition:transform var(--base) var(--smooth)}.pl:after{transform:rotate(90deg)}.row.on .pl:after{transform:none}
+.dr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--smooth)}.row.on .dr{grid-template-rows:1fr}.dr>div{overflow:hidden;min-height:0}.dr p{max-width:30em;color:var(--soft)}.dr .btn{margin:20px 0 30px}.dr img{display:none}
+/* Roof size */
+.size{background:var(--slate);color:#eef1f0}.size .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,120px);align-items:center;padding-block:clamp(80px,10vw,150px)}
+.size p{color:#c0cbca;margin-top:18px;max-width:30em}.size fieldset{border:0;padding:0;margin:30px 0 0}.size legend,.size .lb{font-weight:600;padding:0;margin-bottom:12px;display:flex;justify-content:space-between;width:100%}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;display:block}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#ffc53d var(--f,40%),#ffffff3d var(--f,40%))}input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#ffffff3d}input[type=range]::-moz-range-progress{height:4px;background:#ffc53d}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:#fff;border:8px solid #ffc53d}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:8px solid #ffc53d}
+.size .seg{background:#ffffff14;color:#eef1f0;box-shadow:none;grid-template-columns:repeat(3,1fr)}.size .seg i{width:calc((100% - 8px)/3);background:#eef1f0}.size .seg label:has(:checked){color:var(--ink)}
+.dia{width:100%;height:auto;display:block;overflow:visible}.dia .rf{transition:d .6s var(--smooth)}
+.out{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;margin-top:20px}.odo{font:400 clamp(4.6rem,9vw,8rem)/1 Schibsted,Arial,sans-serif;letter-spacing:-.03em;display:flex;height:1em;overflow:hidden}.odo span{display:block;transition:transform .7s var(--smooth);width:.6em;text-align:center}.odo b{display:block;height:1em;font-weight:400}.odo em{font-style:normal}.out strong{font:400 1.9rem/1.3 Schibsted,Arial,sans-serif;padding-bottom:.35em}
+.size .btn{margin-top:28px;background:#eef1f0;color:var(--ink)}.size .btn:hover{background:#fff}
+/* Day by day */
+.how{padding-block:clamp(84px,11vw,160px)}.how h2{max-width:13em}.how ol{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.how ol:before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:linear-gradient(90deg,var(--copper) var(--g,0%),#171c2b33 var(--g,0%))}
+.how li{padding-right:34px}.how li:before{content:"";display:block;width:28px;height:28px;border-radius:50%;background:var(--pale);border:2px solid #171c2b55;position:relative;margin-bottom:26px;transition:background var(--base),border-color var(--base)}.how li.on:before{background:var(--copper);border-color:var(--copper);box-shadow:inset 0 0 0 6px var(--pale)}.how li p{color:var(--soft);margin-top:12px}
+.slot{border-block:1px solid var(--line);padding-block:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.slot p{color:var(--soft);max-width:32em}
+.end{position:relative;color:#fff;min-height:min(820px,96vh);display:flex;align-items:flex-end;overflow:hidden;background:var(--slate);margin-top:clamp(84px,11vw,150px)}.end>img{position:absolute;inset:-6% 0;height:112%;filter:saturate(.8)}.end:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0f1322e8 4%,#0f132270 46%,#0f132214 80%)}
+.end .w{position:relative;z-index:2;width:100%;padding-block:80px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}.end h2{font-size:clamp(2.6rem,5.6vw,5.3rem);max-width:10.5em}.end .cta{justify-content:flex-end}
+footer{background:#171c2b;color:#b9c4c3;font-size:16px}footer .w{padding-block:44px;display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between}footer p{max-width:44em}
+.bar{display:none}
+dialog{border:0;padding:0;border-radius:6px;width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 28px);color:var(--ink);background:#fff;border-top:5px solid var(--copper)}dialog[open]{animation:rise .38s var(--smooth)}@keyframes rise{from{opacity:0;transform:translateY(16px)}}dialog::backdrop{background:#0f1322cc}
+dialog form,.ok{padding:26px 28px 28px}dialog h2{font-size:2.1rem;padding-right:44px}dialog label.f,dialog legend{display:block;font-weight:600;margin:18px 0 7px;padding:0}dialog fieldset{border:0;margin:0;padding:0}
+dialog select,dialog input[type=text],dialog input[type=tel]{width:100%;height:52px;border:1.5px solid #171c2b77;border-radius:4px;padding:0 14px;background:#fff}
+.x{position:absolute;right:14px;top:16px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1}.ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{position:relative}.ch input{position:absolute;opacity:0;inset:0}.ch span{display:grid;place-items:center;min-height:46px;padding:0 16px;border:1.5px solid #171c2b55;border-radius:4px}.ch :checked+span{background:var(--slate);color:#fff;border-color:var(--slate)}.ch :focus-visible+span{outline:3px solid #ffc53d;outline-offset:2px}
+.rn{margin-top:14px;color:var(--soft)}dialog .btn{width:100%;margin-top:24px}.ok p{margin-top:14px}[hidden]{display:none!important}
+.ck{width:64px;height:64px;margin-bottom:16px}.ck circle{fill:var(--slate)}.ck path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;animation:dr .5s .15s both}@keyframes dr{from{stroke-dashoffset:50}}
+@media(max-width:899px){
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.nav .w{height:68px}.nav a.l,.nav .btn{display:none}.logo{font-size:22px;margin:0}
+.hero{top:auto;bottom:calc(92px + 82px + env(safe-area-inset-bottom));transform:none;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);width:auto}.hero h1{font-size:clamp(2.15rem,9.6vw,3.6rem)}.hero p{font-size:18px;margin:12px 0 0}.hero .cta{display:none}
+.wx{left:20px;right:20px;bottom:calc(90px + env(safe-area-inset-bottom));}.wx>span{display:none}.seg{grid-template-columns:repeat(3,1fr);width:100%}.wx .seg i{width:calc((100% - 8px)/3)}
+.layers{width:auto;left:14px;right:14px;top:auto;translate:none;padding:18px 18px 8px!important;bottom:calc(88px + env(safe-area-inset-bottom));display:block;padding:0}.layers h2{font-size:1.65rem;margin-bottom:12px}.layers li{display:none;padding-left:16px;min-height:150px;margin-bottom:8px}.layers li.on{display:block;animation:rise .35s var(--smooth)}.layers li h3{font-size:21px;padding:0 0 6px}.layers li p{padding-bottom:8px}.sws{gap:4px 10px;padding-left:4px}.sw{gap:6px;font-size:16px}.sw span{width:24px;height:24px}
+.stage{height:560vh}.fall{inset:0 0 40%}
+.srv .top,.sv,.size .w,.slot,.end .w{grid-template-columns:1fr}.srv .top{gap:18px;margin-bottom:36px}.pics{display:none}.dr img{display:block;height:auto;aspect-ratio:4/3;border-radius:4px;margin-bottom:18px;filter:saturate(.72)}
+.how ol{grid-template-columns:1fr;gap:34px;margin-top:44px}.how ol:before{left:13px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--copper) var(--g,0%),#171c2b33 var(--g,0%))}.how li{padding:0 0 0 50px;position:relative}.how li:before{position:absolute;left:0;top:2px}
+.slot{gap:16px}.end .cta{justify-content:flex-start}.end .w{padding-block:60px}
+.bar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1.5fr;gap:10px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:var(--slate)}.bar .btn{padding:0 10px}.bar .o{color:#fff}}
+@media(max-width:899px) and (orientation:landscape){.hero{right:52%;bottom:auto;top:50%;transform:translateY(-54%)}.hero h1{font-size:2rem}.hero p{font-size:16px}.wx{left:54%}.layers{right:52%;bottom:80px}.layers h2{display:none}}
+@media(max-height:700px) and (max-width:899px) and (orientation:portrait){.hero p{display:none}.layers h2{display:none}}
+@media(min-width:900px) and (max-height:760px){.layers{gap:14px;padding-top:80px}.layers h2{font-size:2rem}.layers li h3{padding:6px 0;font-size:18px}.layers li p{font-size:17px}.hero h1{font-size:clamp(2.6rem,4.4vw,4.2rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+/*inbar*/.nav .w{position:relative}.nav:before{content:"";position:absolute;inset:0;background:var(--panel);opacity:0;transition:opacity .35s}.stage.in .nav:before{opacity:1}.note{position:relative}.btn.bk,#bd .btn{background:#ffc53d!important;color:#171c2b!important}.btn.bk:hover,#bd .btn:hover{background:#ffd366!important}.hero,.nav .w,.wx{transition:color .4s,opacity .35s,visibility .35s}.stage.nt:not(.in){--ink:#f6f3e8;--line:#ffffff4d}.stage.nt:not(.in) .hero,.stage.nt:not(.in) .nav .w{color:#f6f3e8}
+.hero h1{max-width:8.2em}.wx.day{display:block;width:min(420px,40vw);background:#fdfdfa;color:#171c2b;border-radius:16px;padding:14px 22px 6px;--ink:#171c2b}.wx.day label{display:flex;justify-content:space-between;font-size:18px;gap:16px}.wx.day output{font-weight:500}.wx input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffc53d var(--f,40%),#171c2b33 var(--f,40%));height:3px}.wx input[type=range]::-moz-range-track{background:#171c2b33;height:3px}.wx input[type=range]::-webkit-slider-thumb{background:#ffc53d;border:0;width:34px;height:34px;margin-top:-16px;box-shadow:0 0 0 6px #ffc53d55}.wx input[type=range]::-moz-range-thumb{background:#ffc53d;border:0;width:34px;height:34px;box-shadow:0 0 0 6px #ffc53d55}
+.layers{--rad:16px}.parr{display:grid;grid-template-columns:repeat(14,1fr);gap:6px}.parr i{aspect-ratio:.78;border-radius:4px;background:#ffffff14;transition:background-color .35s}.parr i.on{background:#ffc53d}#rays{transform-origin:20px 30px;animation:ry 9s ease-in-out infinite}@keyframes ry{50%{transform:rotate(14deg)}}
+@media(max-width:899px){.wx.day{width:auto;left:20px;right:20px;bottom:calc(84px + env(safe-area-inset-bottom));padding:10px 18px 2px}.hero h1{max-width:none}.wx.day label span{display:inline}}@media(max-width:899px) and (orientation:portrait){.hero{bottom:calc(198px + env(safe-area-inset-bottom))}}@media(max-width:899px) and (orientation:landscape){.wx.day{left:54%}}
+</style></head><body>
+<main>
+<section class="stage" id="stage"><div class="pin"><div class="sky a"></div><div class="sky b"></div><div class="sky c"></div>
+<div class="fall"><img src="https://images.unsplash.com/photo-1719848576338-9516ba7ccd8b?w=1400&q=80" alt=""></div>
+<canvas id="roof" role="img" aria-label="Model of a house with solar panels, a battery and the path of the sun"></canvas>
+<header class="nav"><p class="note" id="note">Sample website by Buildsoft IT Solutions. Heliora Solar is a made-up company.</p><div class="w"><a class="logo" href="#stage"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 30H36"/><path d="M10 30a10 10 0 0 1 20 0" fill="#ffc53d"/><g id="rays"><path d="M20 13V7M10.500 17 6.500 12.500M29.500 17 33.500 12.500"/></g></svg><span class="nm">Heliora Solar</span></a><a class="l" href="#services">Services</a><a class="l" href="#size">System size</a><a class="l" href="#how">How it works</a><a class="btn o" href="tel:+15555550148">(555) 555-0148</a></div></header>
+<div class="copy"><div class="w">
+<div class="hero"><h1>Run your house on this morning’s sun</h1><p>Panels, batteries and panel cleaning<span class="ct"></span>. Drag the sun and watch the house.</p><div class="cta"><button class="btn bk" type="button">Get a free roof check</button><a class="btn o" href="tel:+15555550148">Call us</a></div></div>
+<div class="wx day"><label for="tm"><span id="tl">12:30 pm</span><output id="kw">Making 6.3 kW</output></label><input type="range" id="tm" min="5.5" max="21" step="0.05" value="12.5" aria-label="Time of day"></div>
+<div class="layers"><h2>What goes on your roof, and what goes on your wall</h2><ol>
+<li><h3>Roof check and rails</h3><div><div><p>We look at the shingles and the rafters first. If the roof needs work, you hear it before you buy panels.</p></div></div></li>
+<li><h3>Panels</h3><div><div><p>Fifteen go on this roof, set where the sun lands longest and clear of any shade.</p></div></div></li>
+<li><h3>Inverter</h3><div><div><p>It turns the roof’s power into the kind your outlets use, and shows you how much you made today.</p></div></div></li>
+<li><h3>Battery</h3><div><div><p>After sunset the house runs on what it saved. It can also carry your fridge and lights through an outage.</p></div></div></li>
+<li><h3>Cleaning</h3><div><div><p>Dust and pollen block light. We wash the panels with soft brushes and plain water.</p></div></div></li></ol></div>
+</div></div></div></section>
+
+<section class="srv w" id="services"><div class="top"><h2>What do you need?</h2><p>New system or one that’s been up there for years, pick what fits and we’ll call you back.</p></div>
+<div class="sv"><div class="rows" id="rows"></div><div class="pics" id="pics" aria-hidden="true"></div></div></section>
+
+<section class="size" id="size"><div class="w"><div><h2>How many panels would cover your bill?</h2><p>A rough size from your power bill. The real number comes from your roof.</p>
+<fieldset><label class="lb" for="ar"><span>Monthly power bill</span><output id="av">$150</output></label><input type="range" id="ar" min="50" max="500" step="10" value="150"></fieldset>
+<fieldset><legend>How sunny is it where you live?</legend><div class="seg"><i style="transform:translateX(100%)"></i><label><input type="radio" name="pt" value="3.5">Cloudy</label><label><input type="radio" name="pt" value="4.5" checked>Average</label><label><input type="radio" name="pt" value="5.5">Sunny</label></div></fieldset></div>
+<div><div class="parr" id="parr" aria-hidden="true"></div><div class="out"><div class="odo" id="odo" role="img"></div><strong>panels</strong></div><p id="bn2"></p><button class="btn bk" type="button" data-roof="1">Check my roof</button></div></div></section>
+
+<section class="how w" id="how"><h2>Four steps from roof check to switch-on</h2><ol id="steps"><li><h3>We check the roof</h3><p>Shade, shingles and wiring, in one visit.</p></li><li><h3>You see the plan</h3><p>The layout, the price and what it should make each month.</p></li><li><h3>We handle permits</h3><p>City and power company paperwork goes through us.</p></li><li><h3>We switch it on</h3><p>The crew installs, the inspector signs, and you see it working.</p></li></ol></section>
+<div class="w"><div class="slot"><h3>Your real Google reviews go here</h3><p>We connect this space to your Google profile. It’s empty in this sample because we don’t write fake reviews.</p></div></div>
+
+<section class="end" id="end"><img loading="lazy" src="https://images.unsplash.com/photo-1719848576338-9516ba7ccd8b?w=2000&q=80" alt="Solar panels at sunset"><div class="w"><h2>The sun’s already on your roof</h2><div class="cta"><button class="btn bk" type="button">Get a free roof check</button><a class="btn o" href="tel:+15555550148">(555) 555-0148</a></div></div></section>
+</main>
+<footer><div class="w"><p id="foot">Sample website prepared by Buildsoft IT Solutions Pvt Ltd. The company name, phone number, services and process are examples, ready to be replaced with yours. Photos are stock images from Unsplash.</p><a href="https://buildsoftit.com" style="min-height:44px">buildsoftit.com</a></div></footer>
+<div class="bar"><a class="btn o" href="tel:+15555550148">Call</a><button class="btn bk" type="button">Free roof check</button></div>
+<dialog id="bd" aria-labelledby="bt"><form id="bf"><button class="x" type="button" aria-label="Close">×</button><h2 id="bt">Get a free roof check</h2>
+<label class="f" for="bs">What do you need?</label><select id="bs"></select><p class="rn" id="rn" hidden></p>
+<fieldset><legend>Day</legend><div class="ch" id="days"></div></fieldset>
+<label class="f" for="bn">Your name</label><input id="bn" type="text" autocomplete="off" required><label class="f" for="bp">Phone number</label><input id="bp" type="tel" autocomplete="off" required>
+<button class="btn" type="submit">Request this roof check</button></form><div class="ok" hidden><svg class="ck" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M19 33 28 42 45 23"/></svg><h2 tabindex="-1">This is where the booking would be confirmed</h2><p id="sum"></p><p>This is a sample website, so nothing was sent or saved.</p><button class="btn" type="button" id="bc">Close</button></div></dialog>
+<script src="scene.min.js"></script>
+<script>
+const $=(q,n=document)=>n.querySelector(q),$$=(q,n=document)=>[...n.querySelectorAll(q)],calm=matchMedia("(prefers-reduced-motion:reduce)").matches,root=document.documentElement;
+// ?name=Your Company&city=Your Town puts a company's name on the sample
+(()=>{const q=new URLSearchParams(location.search),cl=(k,n)=>(q.get(k)||"").replace(/[^\p{L}\p{N} &'’.,-]/gu,"").trim().slice(0,n),n=cl("name",44),c=cl("city",30);if(c)$(".ct").textContent=" in and around "+c;if(!n)return;$(".nm").textContent=n;document.title=n+" (sample website)";$("#note").textContent=`Sample website by Buildsoft IT Solutions, made to show ${n} an idea. Not the official site.`;$("#foot").textContent=`Sample website prepared by Buildsoft IT Solutions Pvt Ltd. Not affiliated with or approved by ${n}. The phone number, services and process are examples. Photos are stock images from Unsplash.`})();
+// 3D roof
+const st=$("#stage"),lis=$$(".layers li");let S=null,cur=-2;
+try{if(window.solarScene)S=solarScene($("#roof"),{onTime:(...a)=>window.onT&&onT(...a),calm,onReady:()=>st.classList.add("live")})}catch(e){S=null}
+const onS=()=>{const b=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));S&&S.progress(p);st.classList.toggle("in",p>.09);st.classList.toggle("on",p>.2&&(p<.93||innerWidth<900));const k=p<.22?0:Math.min(4,Math.floor((p-.22)/.132));if(k!==cur){cur=k;lis.forEach((l,i)=>l.classList.toggle("on",i===k))}S&&S.layer(p>.13&&p<.97?k:-1);
+const h=$("#steps").getBoundingClientRect(),mob=innerWidth<900,g=mob?(innerHeight*.62-h.top)/h.height:(innerHeight*.86-h.top)/(innerHeight*.5),v=Math.min(1,Math.max(0,g));$("#steps").style.setProperty("--g",v*100+"%");$$("#steps li").forEach((l,i)=>l.classList.toggle("on",v>i/4+.02));
+const e=$("#end"),r=e.getBoundingClientRect();if(!calm&&r.top<innerHeight&&r.bottom>0)$("img",e).style.transform=`translateY(${(r.top/innerHeight*-4).toFixed(2)}%)`};
+addEventListener("scroll",onS,{passive:true});addEventListener("resize",onS);onS();
+$$(".seg").forEach(s=>s.addEventListener("change",()=>{const i=$$("input",s).findIndex(x=>x.checked);$("i",s).style.transform=`translateX(${i*100}%)`}));
+const tm=$("#tm"),tf=t=>{const m=Math.round(t*4)*15,h=Math.floor(m/60);return `${(h+11)%12+1}:${String(m%60).padStart(2,"0")} ${h<12?"am":"pm"}`};let touched=0;
+window.onT=(t,o,n,w)=>{$(".sky.b").style.opacity=w;$(".sky.c").style.opacity=n;st.classList.toggle("nt",n>.45);if(!touched&&!st.classList.contains("in"))tm.value=t;const v=+tm.value;show(touched?v:t)};
+const show=t=>{const o=t<=6.5||t>=19.5?0:Math.pow(Math.sin(Math.PI*(t-6.5)/13),1.25)*6.3;$("#tl").textContent=tf(t);$("#kw").textContent=o>.05?`Making ${o.toFixed(1)} kW`:"Running on the battery";tm.style.setProperty("--f",(t-5.5)/15.5*100+"%");tm.setAttribute("aria-valuetext",tf(t))};
+tm.oninput=()=>{touched=1;show(+tm.value);S&&S.time(+tm.value)};show(12.5);
+// Every button answers the tap: a ripple from the finger, then a small spring back
+addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.row>button");if(!b||calm)return;const q=b.getBoundingClientRect(),d=Math.max(q.width,q.height)*2.2,s=document.createElement("span");s.className="rip";s.style.cssText=`left:${e.clientX-q.left}px;top:${e.clientY-q.top}px;width:${d}px;height:${d}px`;b.append(s);setTimeout(()=>s.remove(),700)});
+addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||calm)return;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")});
+// Services
+const SV=[["Put panels on my house", "We measure your roof, check the shade and draw the layout before you decide.", "1660330589257-813305a4a383", "Installer fitting a solar panel on a roof"], ["Add a battery", "Keep the evening running on daytime power, with a backup for outages.", "1655300256335-beef51a914fe", "House with solar panels on the roof"], ["Clean my panels", "Soft brushes and plain water. We send before and after photos.", "1724041875463-ba0a3f2fc68c", "Solar panels wet from washing"], ["Fix a system that stopped working", "We test each string and the inverter, then tell you which part failed.", "1668097613572-40b7c11c8727", "Drilling a mount for solar panels"], ["Take panels off for a new roof", "We remove them, store them and put them back once the roofers finish.", "1780445392792-556e5609c5ab", "Solar panels on a tile roof"]];
+const U=(i,w)=>`https://images.unsplash.com/photo-${i}?w=${w}&q=80`;
+$("#rows").innerHTML=SV.map((s,i)=>`<div class="row"><button type="button" aria-expanded="false" aria-controls="d${i}"><h3>${s[0]}</h3><span class="pl"></span></button><div class="dr" id="d${i}"><div><img loading="lazy" src="${U(s[2],900)}" alt="${s[3]}"><p>${s[1]}</p><button class="btn bk" type="button" data-s="${s[0]}">Book this</button></div></div></div>`).join("");
+$("#pics").innerHTML=SV.map(s=>`<img loading="lazy" src="${U(s[2],1300)}" alt="">`).join("");
+const rows=$$(".row"),pics=$$("#pics img");let sel=-1;const pick=(i,tog)=>{const off=tog&&sel===i&&innerWidth<900;pics.forEach((p,j)=>{p.classList.toggle("was",j===sel);p.classList.toggle("on",j===i)});rows.forEach((r,j)=>{const o=j===i&&!off;r.classList.toggle("on",o);$("button",r).setAttribute("aria-expanded",o);$(".dr",r).inert=!o});sel=off?-1:i};rows.forEach((r,i)=>$("button",r).onclick=()=>pick(i,1));pick(0);
+const od=$("#odo");let RT="";const roll=(s,l)=>{if(od.dataset.n!=s.length){od.dataset.n=s.length;od.innerHTML=[...s].map(x=>/\d/.test(x)?"<span>"+[..."0123456789"].map(n=>`<b>${n}</b>`).join("")+"</span>":`<em>${x}</em>`).join("");void od.offsetWidth}const d=s.replace(/\D/g,"");$$("span",od).forEach((c,i)=>c.style.transform=`translateY(-${d[i]}em)`);od.setAttribute("aria-label",l)};const size=()=>{const b=+$("#ar").value,h=+$("[name=pt]:checked").value,kwh=b/.17,kw=kwh/30.4/h/.8,n=Math.max(1,Math.ceil(kw/.42));$("#av").textContent="$"+b;$("#ar").style.setProperty("--f",(b-50)/4.5+"%");roll(String(n),n+" panels");const A=$("#parr"),c=0;if(!A.children.length)A.innerHTML=Array.from({length:84},()=>"<i></i>").join("");[...A.children].forEach((x,i)=>{x.classList.toggle("on",i<n);x.style.transitionDelay=Math.min(i,30)*8+"ms"});$("#bn2").textContent=`That’s a ${(n*.42).toFixed(1)} kW system for about ${Math.round(kwh/10)*10} kWh a month. We assumed 17 cents per kWh, ${h} hours of full sun a day, 420 watt panels and 20% losses. More than 84 panels won’t fit in the picture.`.replace(n>84?"\u0000":" More than 84 panels won’t fit in the picture.","");RT=`$${b} a month, about ${n} panels (${(n*.42).toFixed(1)} kW)`};
+$("#ar").oninput=size;$$("[name=pt]").forEach(i=>i.addEventListener("change",size));size();
+// Sample booking: nothing leaves the page
+(()=>{const d=$("#bd"),f=$("#bf"),ok=$(".ok",d),days=[];for(let i=1;days.length<4;i++){const x=new Date(Date.now()+i*864e5),t=x.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});if(/Sat|Sun|Dec 25|Jan 1$/.test(t))continue;days.push(t)}
+$("#bs").innerHTML=SV.map(s=>`<option>${s[0]}</option>`).join("")+"<option>Something else</option>";$("#days").innerHTML=days.map((x,i)=>`<label><input type="radio" name="d" value="${x}"${i?"":" checked"}><span>${x}</span></label>`).join("");
+$$(".bk").forEach(b=>b.onclick=()=>{f.hidden=false;ok.hidden=true;if(b.dataset.s)$("#bs").value=b.dataset.s;const r=$("#rn");r.hidden=!b.dataset.roof;r.textContent=b.dataset.roof?RT:"";if(b.dataset.roof)$("#bs").value=SV[0][0];setTimeout(()=>d.showModal(),calm?0:170)});
+$(".x",d).onclick=$("#bc").onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+f.onsubmit=e=>{e.preventDefault();$("#sum").textContent=`${$("#bs").value}. ${new FormData(f).get("d")}.${$("#rn").hidden?"":" "+RT+"."}`;f.reset();f.hidden=true;ok.hidden=false;$("h2",ok).focus()}})();
+</script></body></html>
