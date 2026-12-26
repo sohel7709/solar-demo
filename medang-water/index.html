@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medang Water · Air minum dalam cup dari Kerinci</title>
+<meta name="claude:search" content="Contoh website premium untuk produsen air minum dalam cup di Kerinci, Jambi. Pengunjung menggulir untuk melihat galon dan cup 3D yang realistis, melihat produk dan proses produksi, lalu memesan lewat WhatsApp. Tampilan gelap biru danau dengan huruf serif besar, seperti situs merek air mineral mewah.">
+<meta name="description" content="CV Medang Water: air minum dalam cup dari Sungai Medang, Kerinci, Jambi. Pesan per dus lewat WhatsApp.">
+<meta name="theme-color" content="#021a36">
+<meta property="og:title" content="Medang Water · Air minum dalam cup dari Kerinci">
+<meta property="og:image" content="img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero/h00.webp">
+<style>
+:root{color-scheme:dark;
+  --malam:#021a36;     /* night lake, matches the render's backdrop */
+  --dalam:#062a52;
+  --biru:#1e63b8;      /* Medang logo blue */
+  --es:#a8d3ff;        /* glacier highlight */
+  --kabut:#eef5fa;
+  --putih:#ffffff;
+  --tinta:#0b1c2e;
+  --batu:#5a6d80;
+  --daun:#6cbf45;      /* Medang logo green: ordering only */
+  --daun-gelap:#57a533;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--malam);color:#e8f1fa;font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--es);outline-offset:4px;border-radius:6px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:.98}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background-color .25s,color .25s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--daun);color:#06210a}
+.btn-wa:hover{background:#7fd257}
+.btn-line{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.btn-line:hover{box-shadow:inset 0 0 0 1px #fff}
+.btn-dark{background:var(--malam);color:#fff}
+.btn-dark:hover{background:var(--dalam)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;transition:background-color .4s,backdrop-filter .4s,box-shadow .4s}
+.top.solid{background:rgba(2,26,54,.92);box-shadow:0 1px 0 rgba(168,211,255,.14)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.mark{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.brand b{font:400 28px/1 var(--serif);letter-spacing:.01em}
+.nav{display:flex;gap:30px;font-size:14.5px;font-weight:500}
+.nav a{text-decoration:none;color:rgba(232,241,250,.72);transition:color .2s}
+.nav a:hover{color:#fff}
+.top .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+
+.right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;flex:none;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);background:rgba(2,26,54,.35)}
+.lang button{display:grid;place-items:center;width:46px;height:38px;padding:0;flex:none;border:0;border-radius:999px;background:transparent;color:rgba(232,241,250,.7);font:600 13.5px/1 var(--sans);letter-spacing:.04em;cursor:pointer;transition:background-color .25s,color .25s}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--malam)}
+.lang button:hover{color:#fff}
+.lang button[aria-pressed="true"]:hover{color:var(--malam)}
+.lang-swap{transition:opacity .18s}
+body.swapping .lang-swap{opacity:0}
+/* hero: scroll-driven 3D sequence */
+.hero{position:relative;height:280vh;background:var(--malam)}
+.hero-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scene{position:absolute;top:0;right:0;height:100vh;height:100svh;width:100vh;width:100svh;max-width:none;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.scene canvas,.scene img{position:absolute;inset:0;width:100%;height:100%}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 55%,rgba(30,99,184,.35),transparent 70%);pointer-events:none}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;top:0;display:flex;align-items:center;pointer-events:none}
+.hero-copy .wrap{position:relative}
+.slide{max-width:560px;pointer-events:auto;will-change:opacity,transform}
+.slide.s2,.slide.s3{position:absolute;left:0;top:50%;transform:translateY(-50%);opacity:0}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--es);font-size:14.5px;font-weight:500;margin-bottom:26px}
+.kicker::before{content:"";width:34px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(58px,8.4vw,132px);color:#fff}
+.hero h1 em,.big em{font-style:italic;color:var(--es)}
+.hero .lead{margin-top:26px;max-width:42ch;color:rgba(232,241,250,.78);font-size:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.slide h2{font-size:clamp(44px,6vw,92px);color:#fff}
+.slide .lead2{margin-top:20px;max-width:36ch;color:rgba(232,241,250,.75);font-size:18px}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12.5px;color:rgba(232,241,250,.6);transition:opacity .4s}
+.scroll-cue i{width:1px;height:44px;background:linear-gradient(var(--es),transparent);animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.progress{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:2px;height:120px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.progress span{display:block;width:100%;height:100%;background:var(--es);transform-origin:top;transform:scaleY(0)}
+
+/* statement */
+.statement{padding:150px 0 140px;background:var(--malam)}
+.big{font-size:clamp(36px,4.6vw,70px);max-width:22ch;color:#fff}
+.big .w{opacity:.16;transition:opacity .3s}
+.big .w.on{opacity:1}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:90px;border-top:1px solid rgba(168,211,255,.18)}
+.fact{padding:30px 28px 0 0}
+.fact+.fact{padding-left:28px;border-left:1px solid rgba(168,211,255,.18)}
+.fact b{display:block;font:400 clamp(48px,5.4vw,84px)/1 var(--serif);color:#fff}
+.fact span{display:block;margin-top:12px;color:rgba(232,241,250,.66);font-size:15px;max-width:24ch}
+.facts-note{margin-top:22px;font-size:13px;color:rgba(232,241,250,.45)}
+
+/* product */
+.product{position:relative;background:var(--kabut);color:var(--tinta);overflow:hidden}
+.product-media{position:relative;height:min(92vh,880px);overflow:hidden}
+.product-media img{position:absolute;inset:-12% 0 auto 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.product-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,26,54,.55),transparent 30%,transparent 55%,rgba(238,245,250,1) 100%)}
+.product-head{position:absolute;top:120px;left:0;right:0;z-index:2;color:#fff}
+.product-head h2{font-size:clamp(52px,7vw,110px)}
+.product-card{position:relative;z-index:3;margin-top:-220px;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;padding-bottom:120px}
+.card{background:#fff;border-radius:28px;padding:38px;box-shadow:0 40px 80px -40px rgba(6,42,82,.35)}
+.card h3{font:400 44px/1 var(--serif)}
+.card p{margin-top:14px;color:var(--batu);max-width:44ch}
+.card .btn{margin-top:28px}
+.card-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;padding-top:24px;border-top:1px solid #dce7ef;font-size:14.5px}
+.card-meta div span{display:block;color:var(--batu);font-size:13px}
+.card-meta div b{font-weight:600}
+.others{display:grid;gap:14px;align-content:start}
+.other{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;padding:24px 26px;border-radius:22px;border:1px dashed #b8cbd9;background:rgba(255,255,255,.5)}
+.other svg{width:52px;height:52px;color:var(--biru)}
+.other h3{font:400 30px/1 var(--serif)}
+.other p{font-size:14px;color:var(--batu);margin-top:6px}
+
+/* production */
+.prod{background:var(--malam);padding:150px 0}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.prod-left{position:sticky;top:110px}
+.prod-left h2{font-size:clamp(46px,5.6vw,86px);color:#fff}
+.prod-left p{margin-top:24px;color:rgba(232,241,250,.72);max-width:40ch}
+.prod-photo{margin-top:40px;border-radius:26px;overflow:hidden;aspect-ratio:1;position:relative}
+.prod-photo img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;will-change:transform}
+.steps{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.steps::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:rgba(168,211,255,.18)}
+.steps .fill{position:absolute;left:6px;top:8px;width:1px;height:calc(100% - 16px);background:var(--es);transform-origin:top;transform:scaleY(0)}
+.step{position:relative;padding:0 0 92px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-34px;top:12px;width:13px;height:13px;border-radius:50%;background:var(--malam);box-shadow:0 0 0 1px var(--es)}
+.step.on::before{background:var(--es);box-shadow:0 0 0 6px rgba(168,211,255,.15)}
+.step small{display:block;color:var(--es);font-size:14px;font-weight:600}
+.step h3{font:400 clamp(38px,3.6vw,54px)/1 var(--serif);color:#fff;margin-top:10px}
+.step p{margin-top:14px;color:rgba(232,241,250,.7);max-width:38ch}
+
+/* order */
+.order{background:var(--kabut);color:var(--tinta);padding:150px 0}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.order h2{font-size:clamp(50px,6vw,96px)}
+.order .intro{margin-top:20px;color:var(--batu);max-width:40ch}
+.how{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:0;border-top:1px solid #d3e0ea}
+.how li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid #d3e0ea}
+.how li b{font:400 34px/1 var(--serif);color:var(--biru)}
+.how li h3{font:600 18px/1.3 var(--sans)}
+.how li p{color:var(--batu);font-size:15.5px;margin-top:4px}
+.phones{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;font-size:15px}
+.phones a{font-weight:700;text-decoration:none;border-bottom:1px solid #b8cbd9}
+.phone{justify-self:center;width:min(380px,100%);border-radius:44px;background:#0b1520;padding:12px;box-shadow:0 60px 100px -40px rgba(6,42,82,.55)}
+.screen{border-radius:34px;overflow:hidden;background:#efe7dd}
+.screen-top{display:flex;align-items:center;gap:12px;padding:18px 18px 14px;background:#0f3d33;color:#fff}
+.screen-top .mark{width:36px;height:36px}
+.screen-top b{display:block;font-size:15px}
+.screen-top span{font-size:12.5px;opacity:.75}
+.bubbles{display:grid;gap:10px;padding:22px 14px 26px;min-height:330px;align-content:start}
+.bub{max-width:84%;padding:11px 14px;border-radius:14px;font-size:14.5px;line-height:1.45;background:#fff;opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.bub.me{justify-self:end;background:#d9fdd3}
+.phone.on .bub{opacity:1;transform:none}
+.phone.on .bub:nth-child(2){transition-delay:.6s}
+.phone.on .bub:nth-child(3){transition-delay:1.2s}
+.screen .btn{margin:0 14px 18px;width:calc(100% - 28px)}
+.demo-chat{text-align:center;font-size:12.5px;color:var(--batu);margin-top:16px}
+
+/* area */
+.area{background:#fff;color:var(--tinta);padding:140px 0}
+.area-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.area h2{font-size:clamp(48px,5.6vw,88px)}
+.area .intro{margin-top:20px;color:var(--batu);max-width:40ch}
+.places{list-style:none;padding:0;margin:36px 0 0;border-top:1px solid #dfe8ef}
+.places li{display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid #dfe8ef;font-size:18px}
+.places li span{color:var(--batu);font-size:14.5px}
+.map{border-radius:28px;overflow:hidden;background:var(--kabut)}
+.map svg{display:block;width:100%;height:auto}
+.map a{display:flex;align-items:center;justify-content:center;min-height:58px;background:var(--malam);color:#fff;text-decoration:none;font-weight:600}
+.map a:hover{background:var(--dalam)}
+
+/* footer */
+footer{background:var(--malam);padding:120px 0 130px;color:rgba(232,241,250,.7);font-size:15px;overflow:hidden}
+.foot-word{font:400 clamp(110px,21vw,330px)/.8 var(--serif);color:#fff;letter-spacing:-.03em;margin:0 0 70px -.04em}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:1px solid rgba(168,211,255,.18);padding-top:34px}
+.foot h3{font:600 15px/1.4 var(--sans);color:#fff;margin-bottom:10px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff}
+.demo-note{margin-top:60px;font-size:13px;color:rgba(232,241,250,.42)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+
+/* mobile order bar */
+.bar{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;display:none;transform:translateY(140%);transition:transform .45s var(--ease)}
+.bar.show{transform:none}
+.bar .btn{width:100%;box-shadow:0 18px 36px -12px rgba(0,0,0,.6)}
+
+@media (max-width:1000px){
+  .nav{display:none}
+  .prod-grid,.order-grid,.area-grid{grid-template-columns:minmax(0,1fr);gap:56px}
+  .prod-left{position:static}
+  .product-card{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .hero-copy{background:linear-gradient(90deg,var(--malam) 0,rgba(2,26,54,.8) 42%,transparent 72%)}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top .btn{display:none}
+  .top .wrap{height:64px}
+  .hero{height:240vh}
+  .scene{top:58px;left:50%;right:auto;transform:translateX(-50%);height:min(118vw,560px);width:min(118vw,560px);-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%)}
+  .hero-glow{background:radial-gradient(90% 45% at 50% 30%,rgba(30,99,184,.35),transparent 70%)}
+  .hero-copy{align-items:flex-end;padding-bottom:calc(34px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent 42%,rgba(2,26,54,.85) 66%,var(--malam) 100%)}
+  .slide.s2,.slide.s3{top:auto;bottom:0;transform:none}
+  .kicker{margin-bottom:16px;font-size:13.5px}
+  .hero h1{font-size:clamp(50px,14.5vw,72px)}
+  .hero .lead{font-size:16px;margin-top:16px}
+  .hero .ctas{margin-top:24px}
+  .hero .ctas .btn{flex:1 1 auto}
+  .slide h2{font-size:clamp(44px,12.5vw,64px)}
+  .slide .lead2{font-size:16px}
+  .scroll-cue,.progress{display:none}
+  .statement{padding:100px 0}
+  .facts{grid-template-columns:minmax(0,1fr);margin-top:60px}
+  .fact{padding:26px 0}
+  .fact+.fact{padding-left:0;border-left:0;border-top:1px solid rgba(168,211,255,.18)}
+  .product-media{height:70vh}
+  .product-head{top:96px}
+  .product-card{margin-top:-140px;padding-bottom:90px}
+  .card{padding:28px 24px}
+  .card h3{font-size:38px}
+  .card .btn{width:100%}
+  .prod,.order,.area{padding:100px 0}
+  .step{padding-bottom:64px}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .foot-word{margin-bottom:46px}
+  .bar{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .big .w{opacity:1}
+  .bub{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Medang Water, ke atas" data-en-aria="Medang Water, back to top">
+      <span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 26 26"><path d="M3 15 L8 6 L13 13 L18 6 L23 15" fill="none" stroke="#1e63b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 20c2.5-2 5-2 8 0s5.5 2 8 0" fill="none" stroke="#5fa83a" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <b>Medang</b>
+    </a>
+    <nav class="nav" aria-label="Menu utama" data-en-aria="Main menu">
+      <a href="#produk" data-en="Products">Produk</a>
+      <a href="#produksi" data-en="Production">Produksi</a>
+      <a href="#pesan" data-en="How to order">Cara pesan</a>
+      <a href="#area" data-en="Delivery area">Area antar</a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-lang="id" aria-pressed="true">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-wa js-wa" href="#" data-en="Order now">Pesan sekarang</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-labelledby="judul">
+  <div class="hero-sticky">
+    <div class="hero-glow"></div>
+    <div class="scene" role="img" aria-label="Galon dan cup air minum Medang dalam tampilan 3D yang berputar saat digulir" data-en-aria="Medang water gallon and cup in 3D, turning as you scroll">
+      <img id="poster" src="img/hero/h00.webp" alt="" width="960" height="960" fetchpriority="high">
+      <canvas id="seq" width="960" height="960" aria-hidden="true"></canvas>
+    </div>
+    <div class="hero-copy">
+      <div class="wrap">
+        <div class="slide s1">
+          <p class="kicker">Sungai Medang, Kerinci, Jambi</p>
+          <h1 id="judul" class="serif" data-en="Clear, from the &lt;em&gt;foot of the mountain.&lt;/em&gt;">Jernih dari <em>kaki gunung.</em></h1>
+          <p class="lead" data-en="Cup drinking water, filtered, filled and sealed on our own production line. Order by the carton for shops, offices, events or home.">Air minum dalam cup, disaring, diisi dan disegel di lini produksi kami sendiri. Pesan per dus untuk warung, kantor, acara atau rumah.</p>
+          <div class="ctas">
+            <a class="btn btn-wa js-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg><span data-en="Order on WhatsApp">Pesan lewat WhatsApp</span></a>
+            <a class="btn btn-line" href="#produk" data-en="See products">Lihat produk</a>
+          </div>
+        </div>
+        <div class="slide s2" aria-hidden="true">
+          <h2 class="serif" data-en="Sealed tight, &lt;em&gt;cup after cup.&lt;/em&gt;">Disegel rapat, <em>cup demi cup.</em></h2>
+          <p class="lead2" data-en="A Medang-branded lid is pressed onto every cup, so the water stays clean until you open it.">Tutup bermerek Medang dipres di atas setiap cup, sehingga air tetap bersih sampai Anda membukanya.</p>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue" id="cue"><i></i><span data-en="Scroll">Gulir</span></div>
+    <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+  </div>
+</section>
+
+<section class="statement" aria-label="Tentang Medang Water" data-en-aria="About Medang Water">
+  <div class="wrap">
+    <p class="big serif" id="big" data-en="From our factory in Sungai Medang, every cup is filled by machine, sealed tight, then delivered to shops, offices and homes around Kerinci.">Dari pabrik kami di Sungai Medang, setiap cup diisi oleh mesin, disegel rapat, lalu diantar ke warung, kantor dan rumah di sekitar Kerinci.</p>
+    <div class="facts">
+      <div class="fact rv"><b data-en="606K">606 rb</b><span data-en="views on one video of our machines at work">tayangan untuk satu video mesin kami bekerja</span></div>
+      <div class="fact rv d1"><b data-en="8,545">8.545</b><span data-en="Instagram followers">pengikut di Instagram</span></div>
+      <div class="fact rv d2"><b>166</b><span data-en="Instagram posts">unggahan di Instagram</span></div>
+    </div>
+    <p class="facts-note" data-en="Figures from the @cv.medangwater Instagram account, December 2026.">Angka dari akun Instagram @cv.medangwater, Desember 2026.</p>
+  </div>
+</section>
+
+<section class="product" id="produk" aria-labelledby="h-produk">
+  <div class="product-media">
+    <img id="plx1" src="img/barisan.webp" alt="Barisan cup air minum Medang yang tersegel rapi" data-en-alt="Rows of neatly sealed Medang water cups" width="1200" height="800" loading="lazy">
+    <div class="product-head"><div class="wrap"><p class="kicker rv" data-en="Products">Produk</p><h2 id="h-produk" class="serif rv d1" data-en="One cup,&lt;br&gt;ready to share.">Satu cup,<br>siap dibagikan.</h2></div></div>
+  </div>
+  <div class="wrap product-card">
+    <article class="card rv">
+      <h3 data-en="Cup drinking water">Air minum dalam cup</h3>
+      <p data-en="Clear cups with a sealed Medang-branded lid. Handy for celebrations, meetings, gatherings and shops. Sold by the carton.">Cup bening dengan tutup segel bermerek Medang. Praktis untuk hajatan, rapat, pengajian dan warung. Dijual per dus.</p>
+      <div class="card-meta">
+        <div><span data-en="Packaging">Kemasan</span><b data-en="By the carton">Per dus</b></div>
+        <div><span data-en="Price">Harga</span><b data-en="Ask on WhatsApp">Tanya lewat WhatsApp</b></div>
+        <div><span data-en="Origin">Asal</span><b>Sungai Medang</b></div>
+      </div>
+      <a class="btn btn-dark js-wa" href="#" data-msg="Halo Medang Water, saya mau tanya harga dan isi per dus air minum cup." data-msg-en="Hello Medang Water, I would like to ask about the price and how many cups are in a carton." data-en="Ask the price per carton">Tanya harga per dus</a>
+    </article>
+    <div class="others">
+      <article class="other rv d1">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 4h10v5l3 4v29a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V13l3-4Z"/><path d="M16 22h16M16 33h16"/></svg>
+        <div><h3 data-en="Bottled water">Air minum botol</h3><p data-en="Example space for another product, adjust if available.">Contoh tempat produk lain, sesuaikan bila tersedia.</p></div>
+      </article>
+      <article class="other rv d2">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 3h8v5h-8z"/><path d="M14 12a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z"/><path d="M14 20h20M14 32h20"/></svg>
+        <div><h3 data-en="Gallon water">Air galon</h3><p data-en="Example space for another product, adjust if available.">Contoh tempat produk lain, sesuaikan bila tersedia.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="prod" id="produksi" aria-labelledby="h-produksi">
+  <div class="wrap prod-grid">
+    <div class="prod-left">
+      <p class="kicker" data-en="Production">Produksi</p>
+      <h2 id="h-produksi" class="serif" data-en="From our machines, straight to your carton.">Dari mesin kami, langsung ke dus Anda.</h2>
+      <p data-en="Every cup goes through the same line at our factory in Sungai Medang.">Setiap cup melewati lini yang sama, di pabrik kami di Sungai Medang.</p>
+      <div class="prod-photo"><img id="plx2" src="img/dekat.webp" alt="Cup air minum Medang tersegel, dilihat dari dekat" data-en-alt="Sealed Medang water cups, seen up close" width="800" height="800" loading="lazy"></div>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="fill" id="fill" aria-hidden="true"></li>
+      <li class="step"><small data-en="Step 1">Langkah 1</small><h3 data-en="Filtered">Disaring</h3><p data-en="Water runs through a series of filters before it reaches the filling machine.">Air dialirkan melewati rangkaian filter sebelum masuk ke mesin pengisi.</p></li>
+      <li class="step"><small data-en="Step 2">Langkah 2</small><h3 data-en="Machine-filled">Diisi mesin</h3><p data-en="The machine pours water into clear cups, row after row.">Mesin menuang air ke cup bening, baris demi baris.</p></li>
+      <li class="step"><small data-en="Step 3">Langkah 3</small><h3 data-en="Sealed">Disegel</h3><p data-en="A Medang-branded lid is pressed tight onto every cup.">Tutup bermerek Medang dipres rapat di atas setiap cup.</p></li>
+      <li class="step"><small data-en="Step 4">Langkah 4</small><h3 data-en="Packed">Dikemas</h3><p data-en="Cups are packed into cartons, ready to be delivered to you.">Cup disusun ke dalam dus, siap diantar ke tempat Anda.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="order" id="pesan" aria-labelledby="h-pesan">
+  <div class="wrap order-grid">
+    <div>
+      <p class="kicker" style="color:var(--biru)" data-en="How to order">Cara pesan</p>
+      <h2 id="h-pesan" class="serif rv" data-en="Order with a simple chat.">Pesan cukup lewat chat.</h2>
+      <p class="intro rv d1" data-en="No app needed. Send the number of cartons and your address, and we confirm the price and delivery time.">Tidak perlu aplikasi. Tulis jumlah dus dan alamat, kami konfirmasi harga dan jadwal antar.</p>
+      <ol class="how">
+        <li class="rv"><b>1</b><div><h3 data-en="Chat with us on WhatsApp">Chat kami di WhatsApp</h3><p data-en="Tap the order button. The message is already written for you.">Tekan tombol pesan, kalimatnya sudah kami tuliskan.</p></div></li>
+        <li class="rv d1"><b>2</b><div><h3 data-en="Tell us the cartons and your address">Sebutkan jumlah dus dan alamat</h3><p data-en="Send your location in Kerinci or Sungai Penuh.">Kirim lokasi di Kerinci atau Sungai Penuh.</p></div></li>
+        <li class="rv d2"><b>3</b><div><h3 data-en="Receive your order">Terima pesanan</h3><p data-en="We confirm the price and schedule before anything is sent.">Kami konfirmasi harga dan jadwal sebelum barang dikirim.</p></div></li>
+      </ol>
+      <div class="phones">
+        <span><span data-en="Phone:">Telepon:</span> <a href="tel:+6282215224583">+62 822-1522-4583</a></span>
+        <span><a href="tel:+6282180313627">+62 821-8031-3627</a></span>
+      </div>
+    </div>
+    <div>
+      <div class="phone" id="phone" aria-label="Contoh percakapan pemesanan" data-en-aria="Example ordering conversation">
+        <div class="screen">
+          <div class="screen-top">
+            <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 26 26"><path d="M3 15 L8 6 L13 13 L18 6 L23 15" fill="none" stroke="#1e63b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 20c2.5-2 5-2 8 0s5.5 2 8 0" fill="none" stroke="#5fa83a" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <div><b>Medang Water</b><span data-en="Ordering account">Akun pemesanan</span></div>
+          </div>
+          <div class="bubbles">
+            <div class="bub me" data-en="Hello Medang Water, I would like to order 10 cartons of cup water for an event on Saturday.">Halo Medang Water, saya mau pesan air minum cup 10 dus untuk acara hari Sabtu.</div>
+            <div class="bub" data-en="Sure. Could you send your full address or location?">Baik, Kak. Boleh kirim alamat lengkap atau lokasinya?</div>
+            <div class="bub me" data-en="Siulak, Kerinci. I will send the location.">Siulak, Kerinci. Saya kirim lokasinya ya.</div>
+          </div>
+          <a class="btn btn-wa js-wa" href="#" data-en="Start chatting now">Mulai chat sekarang</a>
+        </div>
+      </div>
+      <p class="demo-chat" data-en="Example conversation">Contoh percakapan</p>
+    </div>
+  </div>
+</section>
+
+<section class="area" id="area" aria-labelledby="h-area">
+  <div class="wrap area-grid">
+    <div>
+      <p class="kicker" style="color:var(--biru)" data-en="Delivery area">Area antar</p>
+      <h2 id="h-area" class="serif rv" data-en="Close to you in Kerinci.">Dekat dengan Anda di Kerinci.</h2>
+      <p class="intro rv d1" data-en="We deliver around our factory. Outside this area, ask us on WhatsApp first.">Kami melayani pesanan di sekitar pabrik kami. Di luar area ini, tanyakan dulu lewat WhatsApp.</p>
+      <ul class="places">
+        <li class="rv" data-en="Sungai Medang &lt;span&gt;Factory location&lt;/span&gt;">Sungai Medang <span>Lokasi pabrik</span></li>
+        <li data-en="Kerinci Regency &lt;span&gt;Delivery area&lt;/span&gt;" class="rv d1">Kabupaten Kerinci <span data-en="Delivery area">Area antar</span></li>
+        <li data-en="Sungai Penuh City &lt;span&gt;Delivery area&lt;/span&gt;" class="rv d2">Kota Sungai Penuh <span data-en="Delivery area">Area antar</span></li>
+      </ul>
+    </div>
+    <div class="map rv">
+      <svg viewBox="0 0 600 440" role="img" aria-label="Ilustrasi Gunung Kerinci dan lembah tempat pabrik Medang Water berada" data-en-aria="Illustration of Mount Kerinci and the valley where the Medang Water factory is">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f7"/><stop offset="1" stop-color="#eef5fa"/></linearGradient></defs>
+        <rect width="600" height="440" fill="url(#sky)"/>
+        <path d="M0 260 L150 160 L230 210 L330 64 L420 180 L480 150 L600 240 V440 H0Z" fill="#8fb1cc"/>
+        <path d="M300 98 L330 64 L362 104 L344 98 L330 110 L316 98Z" fill="#fff"/>
+        <path d="M0 300 C120 260 220 280 300 265 S470 250 600 280 V440 H0Z" fill="#5f9a46"/>
+        <path d="M0 345 C140 315 260 335 360 320 S520 315 600 335 V440 H0Z" fill="#4a8a2b"/>
+        <path d="M60 440 C130 390 230 380 300 370 S430 350 520 318" fill="none" stroke="#a8d3ff" stroke-width="10" stroke-linecap="round"/>
+        <g transform="translate(300 350)"><circle r="26" fill="#021a36"/><circle r="9" fill="#6cbf45"/></g>
+        <text x="300" y="410" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700" fill="#fff">Sungai Medang</text>
+        <text x="330" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#021a36" opacity=".7" data-en="Mount Kerinci">Gunung Kerinci</text>
+      </svg>
+      <a href="https://www.google.com/maps/search/?api=1&query=Sungai+Medang+Kerinci+Jambi" target="_blank" rel="noopener" data-en="Open location in Google Maps">Buka lokasi di Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-word" aria-hidden="true">Medang</p>
+    <div class="foot">
+      <div><h3>CV Medang Water</h3><p data-en="Cup drinking water from Sungai Medang, Kerinci, Jambi.">Air minum dalam cup dari Sungai Medang, Kerinci, Jambi.</p></div>
+      <div><h3 data-en="Orders">Pemesanan</h3><p><a href="tel:+6282215224583">+62 822-1522-4583</a><br><a href="tel:+6282180313627">+62 821-8031-3627</a></p></div>
+      <div><h3 data-en="Follow us">Ikuti kami</h3><p><a href="https://www.instagram.com/cv.medangwater/" target="_blank" rel="noopener">Instagram @cv.medangwater</a></p></div>
+    </div>
+    <p class="demo-note" data-en="Sample website design by Buildsoft IT Solutions. The 3D images are illustrative renders.">Contoh desain website, dibuat oleh Buildsoft IT Solutions. Gambar 3D adalah render ilustrasi.</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><a class="btn btn-wa js-wa" href="#" data-en="Order on WhatsApp">Pesan lewat WhatsApp</a></div>
+
+<script>
+{
+  const WA = "6282215224583", base = "Halo Medang Water, saya mau pesan air minum cup.", baseEn = "Hello Medang Water, I would like to order cup drinking water.";
+  function setWA() {
+    const en = typeof lang !== "undefined" && lang === "en";
+    document.querySelectorAll(".js-wa").forEach(a => {
+      const m = en ? (a.dataset.msgEn || baseEn) : (a.dataset.msg || base);
+      a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+
+  // hero image sequence (36 Blender frames) scrubbed by scroll
+  const N = 36, frames = new Array(N), cv = $("seq"), ctx = cv.getContext("2d");
+  let shown = -1, want = 0;
+  const src = i => "img/hero/h" + String(i).padStart(2, "0") + ".webp";
+  function draw(i) {
+    let k = i;
+    while (k >= 0 && !(frames[k] && frames[k].complete && frames[k].naturalWidth)) k--;
+    if (k < 0 || k === shown) return;
+    ctx.drawImage(frames[k], 0, 0, cv.width, cv.height); shown = k;
+  }
+  function loadAll() {
+    for (let i = 0; i < N; i++) {
+      const im = new Image(); im.decoding = "async";
+      im.onload = () => { if (i <= want) { shown = -1; draw(want); } };
+      im.src = src(i); frames[i] = im;
+    }
+  }
+  if (!reduce) (window.requestIdleCallback || (f => setTimeout(f, 200)))(loadAll);
+
+  // scroll-linked effects
+  const hero = $("hero"), top = $("top"), bar = $("bar"), cue = $("cue"), prog = $("prog");
+  const s1 = document.querySelector(".slide.s1"), s2 = document.querySelector(".slide.s2");
+  const plx = [$("plx1"), $("plx2")];
+  const steps = $("steps"), fill = $("fill"), stepEls = [...document.querySelectorAll(".step")];
+  const big = $("big");
+  let words = [];
+  function splitBig() {
+    big.innerHTML = big.textContent.split(" ").map(w => '<span class="w">' + w.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])) + "</span>").join(" ");
+    words = [...big.querySelectorAll(".w")];
+  }
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  function frame() {
+    const vh = innerHeight, y = scrollY;
+    const hr = hero.getBoundingClientRect();
+    const p = clamp(-hr.top / (hr.height - vh), 0, 1);
+    top.classList.toggle("solid", hr.bottom < 80);
+    bar.classList.toggle("show", p > .92 || hr.bottom < vh * .6);
+    if (!reduce) {
+      want = Math.round(ease(p) * (N - 1)); draw(want);
+      const a = clamp(1 - p / .35, 0, 1), b = clamp((p - .55) / .25, 0, 1) * clamp((1 - p) / .08 + .0, 0, 1);
+      s1.style.opacity = a; s1.style.transform = "translateY(" + (-40 * (1 - a)) + "px)";
+      s2.style.opacity = clamp((p - .55) / .25, 0, 1); s2.setAttribute("aria-hidden", p < .55);
+      cue.style.opacity = clamp(1 - p * 6, 0, 1);
+      prog.style.transform = "scaleY(" + p + ")";
+      plx.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const t = (r.top + r.height / 2 - vh / 2) / vh;
+        el.style.transform = "translate3d(0," + (t * -8) + "%,0) scale(1.04)";
+      });
+      const br = big.getBoundingClientRect();
+      const wp = clamp((vh * .85 - br.top) / (br.height + vh * .35), 0, 1);
+      const lit = Math.round(wp * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    }
+    const sr = steps.getBoundingClientRect();
+    const sp = clamp((vh * .6 - sr.top) / sr.height, 0, 1);
+    fill.style.transform = "scaleY(" + sp + ")";
+    stepEls.forEach(s => s.classList.toggle("on", s.getBoundingClientRect().top < vh * .6));
+  }
+
+  // language switch: Indonesian default, English written by hand, choice remembered
+  const ID_TITLE = document.title, EN_TITLE = "Medang Water · Cup drinking water from Kerinci";
+  const tEls = [...document.querySelectorAll("[data-en]")];
+  tEls.forEach(el => { el.dataset.id = el.innerHTML; el.classList.add("lang-swap"); });
+  const altEls = [...document.querySelectorAll("[data-en-alt]")]; altEls.forEach(el => el.dataset.idAlt = el.alt);
+  const ariaEls = [...document.querySelectorAll("[data-en-aria]")]; ariaEls.forEach(el => el.dataset.idAria = el.getAttribute("aria-label"));
+  const langBtns = [...document.querySelectorAll(".lang button")];
+  let lang = "id";
+  function setLang(l, animate) {
+    lang = l === "en" ? "en" : "id";
+    const en = lang === "en";
+    const apply = () => {
+      tEls.forEach(el => { el.innerHTML = en ? el.dataset.en : el.dataset.id; });
+      altEls.forEach(el => { el.alt = en ? el.dataset.enAlt : el.dataset.idAlt; });
+      ariaEls.forEach(el => el.setAttribute("aria-label", en ? el.dataset.enAria : el.dataset.idAria));
+      document.documentElement.lang = lang;
+      document.title = en ? EN_TITLE : ID_TITLE;
+      langBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+      setWA(); splitBig(); frame();
+      document.body.classList.remove("swapping");
+    };
+    if (animate && !reduce) { document.body.classList.add("swapping"); setTimeout(apply, 180); } else apply();
+    try { localStorage.setItem("medang-lang", lang); } catch (e) {}
+  }
+  langBtns.forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang, true); }));
+  let ticking = false;
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, { passive: true });
+  addEventListener("resize", frame);
+  let saved = "id";
+  try { saved = localStorage.getItem("medang-lang") || "id"; } catch (e) {}
+  setLang(saved, false);
+
+  // reveal on view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+  const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); pio.unobserve(e.target); } }), { threshold: .4 });
+  pio.observe($("phone"));
+}
+</script>
+</body>
+</html>
